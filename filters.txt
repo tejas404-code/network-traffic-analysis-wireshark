@@ -1,0 +1,27 @@
+# Common Wireshark display filters used in this project
+
+# TCP handshake and connection issues
+tcp.flags.syn == 1
+tcp.analysis.retransmission
+tcp.flags.reset == 1
+
+# DNS queries and responses
+dns
+dns.qry.name
+
+# ARP anomalies
+arp
+arp.duplicate-address-detected
+arp.opcode == 1
+
+# HTTP requests (plaintext)
+http
+http.request.method
+
+# ICMP (ping and related messages)
+icmp
+
+# Suspicious ports (example: cleartext protocols)
+tcp.port == 21      # FTP
+tcp.port == 23      # Telnet
+tcp.port == 80      # HTTP
